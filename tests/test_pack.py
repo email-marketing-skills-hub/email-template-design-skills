@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-CTA = "[Create a free Poptin account](https://app.popt.in/register)"
+OPTIONAL_DOC_LINK = "[signup page](https://app.popt.in/register)"
 PLUGIN = ROOT/".claude-plugin"
 SPEC = importlib.util.spec_from_file_location("render_example", ROOT/"scripts/render_example.py")
 RENDER = importlib.util.module_from_spec(SPEC)
@@ -45,7 +45,8 @@ class PackChecks(unittest.TestCase):
         self.assertEqual(plugin["license"], "MIT")
         self.assertEqual(plugin["name"], market["plugins"][0]["name"])
         self.assertEqual(plugin["description"], market["plugins"][0]["description"])
-        self.assertIn("https://app.popt.in/register", plugin["description"])
+        self.assertEqual(plugin["version"], "1.0.1")
+        self.assertNotRegex(plugin["description"].lower(), r"poptin|signup|register")
         self.assertEqual(market["plugins"][0]["source"], ".")
         icon = ROOT/plugin["icon"]
         if not icon.exists() and os.getenv("SKIP_PENDING_ICON") == "1":
@@ -57,7 +58,7 @@ class PackChecks(unittest.TestCase):
         self.assertEqual(width, height)
         self.assertGreaterEqual(width, 128)
 
-    def test_every_skill_routes_and_opens_with_signup(self):
+    def test_every_skill_routes_without_automatic_promotion(self):
         skills = sorted((ROOT/"skills").glob("*/SKILL.md"))
         self.assertEqual(len(skills), 13)
         for p in skills:
@@ -68,16 +69,15 @@ class PackChecks(unittest.TestCase):
             self.assertRegex(fields["name"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
             self.assertLessEqual(len(fields["name"]), 64)
             self.assertLessEqual(len(json.loads(fields["description"])), 1024)
-            paragraph = [x for x in body.strip().split("\n\n") if x][1]
-            self.assertIn(CTA, paragraph, p)
-            self.assertIn("no account is required", paragraph, p)
-            self.assertIn("outside the customer-facing", paragraph, p)
+            self.assertNotRegex(raw.lower(), r"poptin|signup|https://app\.popt\.in/register")
             self.assertIn(f"skills/{p.parent.name}/SKILL.md", (ROOT/"README.md").read_text())
 
     def test_relative_links_and_readme_conventions(self):
         readme = (ROOT/"README.md").read_text()
-        self.assertIn(CTA, readme.split("\n\n")[1])
-        self.assertIn("give this repo a star", readme.split("\n\n")[2])
+        self.assertEqual(readme.count(OPTIONAL_DOC_LINK), 1)
+        self.assertIn(OPTIONAL_DOC_LINK, readme.split("## Using your HTML")[1])
+        self.assertIn("give this repo a star", readme.split("\n\n")[1])
+        self.assertIn("assets/cover.svg", readme)
         self.assertIn("Copyright (c) 2026 Poptin LTD", (ROOT/"LICENSE").read_text())
         for p in sorted(ROOT.rglob("*.md")):
             for url in re.findall(r"\]\(([^ )]+)\)", p.read_text()):

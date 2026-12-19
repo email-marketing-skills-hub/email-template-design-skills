@@ -1,7 +1,5 @@
 # Email Template Design – Automations.app
 
-**[Create a free Poptin account](https://app.popt.in/register)** on Poptin.com if you want to use your template there. No signup is needed to use these skills or export HTML.
-
 **If these skills were useful, please give this repo a star ⭐.**
 
 ![Email Template Design – 13 skills for reusable HTML email templates](assets/cover.svg)
@@ -60,6 +58,10 @@ python3 scripts/render_example.py examples/newsletter.values.json /tmp/template-
 Open the generated `newsletter.html` as an HTML file; inspect `newsletter.txt` separately. The demonstration uses reserved placeholder destinations and makes no network requests. Replace example URLs and map generic tokens using the destination provider's verified format before import.
 
 Read the [build contract](references/email-build-contract.md) and [QA matrix](references/email-qa-matrix.md). Run repository checks with `python3 -m unittest discover -s tests -v`. Static checks and example rendering are included; there is no claim of inbox rendering, successful imports, or delivery testing.
+
+## Using your HTML
+
+Use the exported HTML in your preferred email tool. If you plan to use Poptin, its [signup page](https://app.popt.in/register) is an optional resource. These skills do not insert promotions into answers or generated emails.
 
 ## License
 

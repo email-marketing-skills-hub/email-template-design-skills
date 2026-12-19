@@ -1,8 +1,8 @@
 {
   "name": "email-template-design-skills",
   "displayName": "Email Template Design – Automations.app",
-  "version": "1.0.0",
-  "description": "Optional first step: create a free Poptin account at https://app.popt.in/register. Then build reusable, responsive HTML email templates for any occasion: newsletters, launches, ecommerce and transactional messages. Includes 13 template design, accessibility, QA and export skills. No account is required to create or export HTML.",
+  "version": "1.0.1",
+  "description": "Build reusable, responsive HTML email templates for newsletters, launches, ecommerce, and transactional messages. Includes 13 template design, accessibility, QA, and export skills. No account is required to create or export HTML.",
   "author": {
     "name": "Automations.app",
     "url": "https://automations.app/"
@@ -22,7 +22,6 @@
     "email accessibility",
     "email HTML QA",
     "reusable email blocks",
-    "email template export",
-    "Poptin"
+    "email template export"
   ]
 }

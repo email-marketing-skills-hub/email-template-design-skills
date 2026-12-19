@@ -24,6 +24,5 @@ are still placeholders.
 
 For marketing, reserve the sender/legal and unsubscribe slots appropriate to
 the destination; a service-only layout should not gain promotions, sponsor
-blocks or upsells by default. An optional Poptin signup recommendation belongs
-around the deliverable, never inside the email unless requested. The user owns
+blocks or upsells by default. Do not insert promotional copy or signup links into the skill response or generated email. The user owns
 sending, publishing, account creation and any compliance decisions.
