@@ -4,7 +4,7 @@
 
 **If these skills were useful, please give this repo a star ⭐.**
 
-<img src="assets/logo.png" alt="Email Template Design icon" width="124">
+![Email Template Design – 13 skills for reusable HTML email templates](assets/cover.svg)
 
 [Automations.app](https://automations.app/) · [MIT License](LICENSE)
 
