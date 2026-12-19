@@ -1,0 +1,12 @@
+{{sender_name}}
+{{issue_title}}
+
+{{intro_text}}
+
+{{feature_label}}: {{feature_url}}
+
+{{item_title}}
+{{item_text}}
+
+{{sender_address}}
+Unsubscribe from this newsletter: {{unsubscribe_url}}

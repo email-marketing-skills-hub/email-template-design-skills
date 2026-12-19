@@ -1,0 +1,11 @@
+{
+  "sender_name": "North Window Museum",
+  "issue_title": "A closer look at our winter exhibition",
+  "intro_text": "This month, discover the sketches, objects and small details behind the exhibition.",
+  "feature_url": "https://museum.example.invalid/winter",
+  "feature_label": "Explore the winter exhibition",
+  "item_title": "A 20-minute curator tour",
+  "item_text": "Ask the desk about the next short tour when you arrive. Admission details are available with the exhibition information.",
+  "sender_address": "Fictional mailing address for demonstration",
+  "unsubscribe_url": "https://museum.example.invalid/unsubscribe"
+}
