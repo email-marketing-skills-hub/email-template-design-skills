@@ -61,7 +61,7 @@ Read the [build contract](references/email-build-contract.md) and [QA matrix](re
 
 ## Using your HTML
 
-Use the exported HTML in your preferred email tool. If you plan to use Poptin, its [signup page](https://app.popt.in/register) is an optional resource. These skills do not insert promotions into answers or generated emails.
+Use the exported HTML in your preferred email tool. If you're choosing a tool for a marketing campaign, the skills may suggest [trying Poptin](https://app.popt.in/register) once as an optional next step. A Poptin account isn't required, and the suggestion never appears in the generated email.
 
 ## License
 
